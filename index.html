@@ -1,46 +1,696 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="et">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My first portfolio</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klassiekraan koolile</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: rgba(255, 255, 255, 0.14);
+      --panel-strong: rgba(255, 255, 255, 0.22);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-2: #a78bfa;
+      --good: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --shadow: 0 20px 50px rgba(2, 6, 23, 0.35);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.38), transparent 34%),
+        radial-gradient(circle at 82% 12%, rgba(167, 139, 250, 0.42), transparent 32%),
+        linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #111827 100%);
+      overflow-x: hidden;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 0.72rem 1rem;
+      color: var(--text);
+      background: var(--panel-strong);
+      cursor: pointer;
+      transition: transform 150ms ease, background 150ms ease, box-shadow 150ms ease;
+      backdrop-filter: blur(12px);
+    }
+
+    button:hover, button:focus-visible {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 12px 24px rgba(2, 6, 23, 0.18);
+      outline: none;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 1rem;
+      padding: 0.8rem 0.95rem;
+      color: var(--text);
+      background: rgba(15, 23, 42, 0.42);
+      outline: none;
+    }
+
+    textarea { min-height: 8.5rem; resize: vertical; }
+
+    label {
+      display: grid;
+      gap: 0.4rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 650;
+    }
+
+    .app-shell {
+      width: min(1520px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 1rem 0 1.5rem;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) auto;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+
+    .logo {
+      display: grid;
+      place-items: center;
+      width: 3.1rem;
+      height: 3.1rem;
+      border-radius: 1.05rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: var(--shadow);
+      font-size: 1.55rem;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.45rem, 3vw, 2.55rem);
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .brand p {
+      margin: 0.24rem 0 0;
+      color: var(--muted);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.55rem;
+    }
+
+    .screen-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.9fr 0.75fr;
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .card {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 1.55rem;
+      padding: 1.1rem;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .hero-card {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      min-height: 32rem;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.08)),
+        var(--panel);
+    }
+
+    .clock {
+      font-size: clamp(4.4rem, 12vw, 10rem);
+      font-weight: 850;
+      line-height: 0.88;
+      letter-spacing: -0.08em;
+      text-align: center;
+      margin: auto 0;
+      text-shadow: 0 18px 42px rgba(2, 6, 23, 0.38);
+    }
+
+    .date-line {
+      text-align: center;
+      color: var(--muted);
+      font-size: clamp(1.1rem, 2vw, 1.6rem);
+      font-weight: 700;
+    }
+
+    .lesson-title {
+      border-radius: 1.2rem;
+      padding: 1rem;
+      background: rgba(15, 23, 42, 0.32);
+    }
+
+    .lesson-title strong {
+      display: block;
+      font-size: clamp(1.5rem, 3.2vw, 3.2rem);
+      line-height: 1.02;
+      letter-spacing: -0.05em;
+    }
+
+    .lesson-title span {
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .stack { display: grid; gap: 1rem; }
+
+    .agenda-list {
+      display: grid;
+      gap: 0.72rem;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .agenda-list li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.7rem;
+      align-items: start;
+      border-radius: 1rem;
+      padding: 0.75rem;
+      background: rgba(15, 23, 42, 0.28);
+    }
+
+    .agenda-list input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); }
+
+    .instructions {
+      min-height: 9rem;
+      white-space: pre-wrap;
+      font-size: clamp(1.12rem, 2vw, 1.55rem);
+      line-height: 1.35;
+    }
+
+    .timer-display, .stopwatch-display {
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-weight: 850;
+      letter-spacing: -0.05em;
+      text-align: center;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.55rem;
+      margin-top: 0.8rem;
+    }
+
+    .traffic {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+    }
+
+    .traffic button {
+      border-radius: 1.1rem;
+      padding: 1rem 0.4rem;
+      opacity: 0.52;
+      font-weight: 800;
+    }
+
+    .traffic button.active { opacity: 1; box-shadow: 0 0 0 4px rgba(255,255,255,0.22) inset; }
+    .traffic .green { background: var(--good); }
+    .traffic .yellow { background: var(--warn); }
+    .traffic .red { background: var(--danger); }
+
+    .noise-meter {
+      height: 1.2rem;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.5);
+    }
+
+    .noise-fill {
+      width: 32%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--good), var(--warn), var(--danger));
+      transition: width 250ms ease;
+    }
+
+    .picker-name {
+      display: grid;
+      min-height: 5.7rem;
+      place-items: center;
+      border-radius: 1.2rem;
+      padding: 1rem;
+      background: rgba(15, 23, 42, 0.28);
+      text-align: center;
+      font-size: clamp(1.4rem, 3vw, 2.5rem);
+      font-weight: 850;
+    }
+
+    .qr-box {
+      display: grid;
+      place-items: center;
+      min-height: 8rem;
+      border: 2px dashed rgba(255, 255, 255, 0.28);
+      border-radius: 1.2rem;
+      padding: 1rem;
+      text-align: center;
+      overflow-wrap: anywhere;
+      color: var(--muted);
+    }
+
+    .settings-panel {
+      position: fixed;
+      inset: auto 1rem 1rem auto;
+      z-index: 10;
+      display: none;
+      width: min(440px, calc(100% - 2rem));
+      max-height: calc(100vh - 2rem);
+      overflow: auto;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 1.5rem;
+      padding: 1rem;
+      background: rgba(15, 23, 42, 0.92);
+      box-shadow: var(--shadow);
+    }
+
+    .settings-panel.open { display: grid; gap: 0.85rem; }
+
+    .settings-grid { display: grid; gap: 0.85rem; }
+
+    .theme-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+    }
+
+    .theme-dot {
+      min-height: 3rem;
+      border-radius: 1rem;
+    }
+
+    .theme-ocean { background: linear-gradient(135deg, #0f172a, #0ea5e9); }
+    .theme-forest { background: linear-gradient(135deg, #052e16, #22c55e); }
+    .theme-sunset { background: linear-gradient(135deg, #7c2d12, #f97316); }
+    .theme-plum { background: linear-gradient(135deg, #312e81, #d946ef); }
+
+    body.forest {
+      --bg: #052e16; --accent: #86efac; --accent-2: #14b8a6;
+      background: radial-gradient(circle at 20% 10%, rgba(134, 239, 172, 0.34), transparent 32%), linear-gradient(135deg, #052e16, #14532d 58%, #022c22);
+    }
+    body.sunset {
+      --bg: #7c2d12; --accent: #fdba74; --accent-2: #fb7185;
+      background: radial-gradient(circle at 80% 10%, rgba(251, 113, 133, 0.36), transparent 35%), linear-gradient(135deg, #431407, #9a3412 58%, #581c87);
+    }
+    body.plum {
+      --bg: #312e81; --accent: #c4b5fd; --accent-2: #f0abfc;
+      background: radial-gradient(circle at 18% 12%, rgba(240, 171, 252, 0.34), transparent 34%), linear-gradient(135deg, #1e1b4b, #581c87 60%, #111827);
+    }
+
+    .compact-note { color: var(--muted); font-size: 0.88rem; }
+
+    @media (max-width: 1080px) {
+      .screen-grid { grid-template-columns: 1fr 1fr; }
+      .hero-card { grid-column: 1 / -1; min-height: 25rem; }
+    }
+
+    @media (max-width: 720px) {
+      .topbar { grid-template-columns: 1fr; }
+      .toolbar { justify-content: flex-start; }
+      .screen-grid { grid-template-columns: 1fr; }
+      .clock { font-size: 4.6rem; }
+    }
+  </style>
 </head>
 <body>
-    <h1>Lorpem Ipsum</h1>
-<img src="5.webp" alt="mina" width="300" height="300" style="border-radius: 50%; object-fit:cover;">
-<hr>
+  <main class="app-shell">
+    <header class="topbar">
+      <section class="brand" aria-label="Klassiekraani päis">
+        <div class="logo" aria-hidden="true">🎓</div>
+        <div>
+          <h1 id="schoolName">Minu kooli klassiekraan</h1>
+          <p id="roomName">Klassiruum • kujunda enda tunni järgi</p>
+        </div>
+      </section>
+      <nav class="toolbar" aria-label="Kiirnupud">
+        <button id="settingsToggle">⚙️ Seadista</button>
+        <button id="fullscreenButton">⛶ Täisekraan</button>
+        <button id="resetButton">↺ Algseaded</button>
+      </nav>
+    </header>
 
-<a href="https://www.figma.com/design/6SfJpSZtkOCJevjPzw2DJV/Desktop-Wireframe?node-id=11-64&t=KiK5kkYVrwhCHKEw-1" target="_blank">My Works</a>
+    <section class="screen-grid">
+      <article class="card hero-card">
+        <div class="lesson-title">
+          <span>Tänane fookus</span>
+          <strong id="lessonTitle">Koostöö, rahu ja selged sammud</strong>
+        </div>
+        <div>
+          <div class="clock" id="clock">00:00</div>
+          <div class="date-line" id="dateLine">Neljapäev</div>
+        </div>
+        <div class="traffic" aria-label="Töörahu valgusfoor">
+          <button class="green active" data-traffic="green">Vaikne töö</button>
+          <button class="yellow" data-traffic="yellow">Sosin</button>
+          <button class="red" data-traffic="red">Tähelepanu</button>
+        </div>
+      </article>
 
-<h3>I am</h3>
+      <section class="stack">
+        <article class="card">
+          <h2>Tunni kava</h2>
+          <ul class="agenda-list" id="agendaList"></ul>
+        </article>
 
-<ul>
-    <li>Awsome</li>
-    <li>Pretty</li>
-    <li>Funny</li>
-</ul>
+        <article class="card">
+          <h2>Juhised õpilastele</h2>
+          <div class="instructions" id="instructionsText">1. Võta välja vihik ja kirjutusvahend.\n2. Loe ülesanne läbi.\n3. Alusta iseseisvalt ja küsi abi alles pärast proovimist.</div>
+        </article>
+      </section>
 
-<hr>
-<table>
-    <tr>
-        <th>skill</th>
-        <th>rating</th>
-    </tr>
-<tr>
-    <td>Figma</td>
-    <td>&#9733; &#9733; &#9733; &#9733; &#9733; </td>
-</tr>
+      <section class="stack">
+        <article class="card">
+          <h2>Taimer</h2>
+          <div class="timer-display" id="timerDisplay">10:00</div>
+          <div class="button-row">
+            <button data-minutes="5">5 min</button>
+            <button data-minutes="10">10 min</button>
+            <button data-minutes="20">20 min</button>
+          </div>
+          <div class="button-row">
+            <button id="timerStart">Start</button>
+            <button id="timerPause">Paus</button>
+            <button id="timerReset">Nulli</button>
+          </div>
+        </article>
 
-<tr>
-    <td>HTML</td>
-    <td>&#9733; &#9733; &#9733; &#9733; &#9733; </td>
-</tr>
-</table>
+        <article class="card">
+          <h2>Stopper</h2>
+          <div class="stopwatch-display" id="stopwatchDisplay">00:00</div>
+          <div class="button-row">
+            <button id="stopwatchStart">Start</button>
+            <button id="stopwatchPause">Paus</button>
+            <button id="stopwatchReset">Nulli</button>
+          </div>
+        </article>
 
-<hr>
+        <article class="card">
+          <h2>Müratase</h2>
+          <div class="noise-meter" aria-label="Mürataseme näidik"><div class="noise-fill" id="noiseFill"></div></div>
+          <label style="margin-top: .85rem;">Reguleeri käsitsi
+            <input id="noiseRange" type="range" min="0" max="100" value="32" />
+          </label>
+        </article>
 
-<p>&#169; 2026 Lorpem Ipsum</p>
+        <article class="card">
+          <h2>Juhuslik valik</h2>
+          <div class="picker-name" id="pickerName">Lisa nimed</div>
+          <div class="button-row"><button id="pickButton">Vali õpilane</button></div>
+        </article>
 
-</ul>
+        <article class="card">
+          <h2>Link / QR koht</h2>
+          <div class="qr-box" id="linkBox">Kirjuta siia tunni link, kood või QR-pildi selgitus.</div>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <aside class="settings-panel" id="settingsPanel" aria-label="Klassiekraani seaded">
+    <h2>Seadista oma kooli jaoks</h2>
+    <div class="settings-grid">
+      <label>Kooli / ekraani nimi<input id="schoolInput" value="Minu kooli klassiekraan" /></label>
+      <label>Klass või ruum<input id="roomInput" value="Klassiruum • kujunda enda tunni järgi" /></label>
+      <label>Tunni fookus<input id="lessonInput" value="Koostöö, rahu ja selged sammud" /></label>
+      <label>Tunni kava (üks rida = üks punkt)<textarea id="agendaInput">Tervitus ja eesmärk\nÕpetaja näide\nPaaristöö\nKokkuvõte ja väljumispilet</textarea></label>
+      <label>Juhised<textarea id="instructionsInput">1. Võta välja vihik ja kirjutusvahend.\n2. Loe ülesanne läbi.\n3. Alusta iseseisvalt ja küsi abi alles pärast proovimist.</textarea></label>
+      <label>Õpilaste nimed loosimiseks (komadega)<textarea id="namesInput">Mari, Jaan, Liis, Karl, Anna, Rasmus</textarea></label>
+      <label>Link, kood või QR selgitus<textarea id="linkInput">Kirjuta siia tunni link, kood või QR-pildi selgitus.</textarea></label>
+      <div>
+        <p class="compact-note">Vali teema</p>
+        <div class="theme-row">
+          <button class="theme-dot theme-ocean" data-theme="ocean" aria-label="Sinine teema"></button>
+          <button class="theme-dot theme-forest" data-theme="forest" aria-label="Roheline teema"></button>
+          <button class="theme-dot theme-sunset" data-theme="sunset" aria-label="Oranž teema"></button>
+          <button class="theme-dot theme-plum" data-theme="plum" aria-label="Lilla teema"></button>
+        </div>
+      </div>
+      <button id="saveSettings">Salvesta seaded</button>
+      <p class="compact-note">Seaded salvestatakse selle brauseri localStorage'i, seega saad ekraani järgmisel tunnil edasi kasutada.</p>
+    </div>
+  </aside>
+
+  <script>
+    const defaultState = {
+      school: "Minu kooli klassiekraan",
+      room: "Klassiruum • kujunda enda tunni järgi",
+      lesson: "Koostöö, rahu ja selged sammud",
+      agenda: ["Tervitus ja eesmärk", "Õpetaja näide", "Paaristöö", "Kokkuvõte ja väljumispilet"],
+      instructions: "1. Võta välja vihik ja kirjutusvahend.\n2. Loe ülesanne läbi.\n3. Alusta iseseisvalt ja küsi abi alles pärast proovimist.",
+      names: ["Mari", "Jaan", "Liis", "Karl", "Anna", "Rasmus"],
+      link: "Kirjuta siia tunni link, kood või QR-pildi selgitus.",
+      theme: "ocean"
+    };
+
+    let state = loadState();
+    let timerSeconds = 600;
+    let timerRemaining = timerSeconds;
+    let timerInterval = null;
+    let stopwatchSeconds = 0;
+    let stopwatchInterval = null;
+
+    const elements = {
+      schoolName: document.getElementById("schoolName"),
+      roomName: document.getElementById("roomName"),
+      lessonTitle: document.getElementById("lessonTitle"),
+      agendaList: document.getElementById("agendaList"),
+      instructionsText: document.getElementById("instructionsText"),
+      pickerName: document.getElementById("pickerName"),
+      linkBox: document.getElementById("linkBox"),
+      settingsPanel: document.getElementById("settingsPanel"),
+      timerDisplay: document.getElementById("timerDisplay"),
+      stopwatchDisplay: document.getElementById("stopwatchDisplay"),
+      noiseRange: document.getElementById("noiseRange"),
+      noiseFill: document.getElementById("noiseFill")
+    };
+
+    function loadState() {
+      try {
+        return { ...defaultState, ...JSON.parse(localStorage.getItem("klassiekraan-state") || "{}") };
+      } catch {
+        return defaultState;
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem("klassiekraan-state", JSON.stringify(state));
+    }
+
+    function render() {
+      elements.schoolName.textContent = state.school;
+      elements.roomName.textContent = state.room;
+      elements.lessonTitle.textContent = state.lesson;
+      elements.instructionsText.textContent = state.instructions;
+      elements.linkBox.textContent = state.link;
+      elements.agendaList.innerHTML = "";
+      state.agenda.filter(Boolean).forEach((item, index) => {
+        const li = document.createElement("li");
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.setAttribute("aria-label", `Märgi tehtuks: ${item}`);
+        const span = document.createElement("span");
+        span.textContent = `${index + 1}. ${item}`;
+        li.append(checkbox, span);
+        elements.agendaList.appendChild(li);
+      });
+      document.body.className = state.theme === "ocean" ? "" : state.theme;
+      syncInputs();
+    }
+
+    function syncInputs() {
+      document.getElementById("schoolInput").value = state.school;
+      document.getElementById("roomInput").value = state.room;
+      document.getElementById("lessonInput").value = state.lesson;
+      document.getElementById("agendaInput").value = state.agenda.join("\n");
+      document.getElementById("instructionsInput").value = state.instructions;
+      document.getElementById("namesInput").value = state.names.join(", ");
+      document.getElementById("linkInput").value = state.link;
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("clock").textContent = now.toLocaleTimeString("et-EE", { hour: "2-digit", minute: "2-digit" });
+      document.getElementById("dateLine").textContent = now.toLocaleDateString("et-EE", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    }
+
+    function formatSeconds(seconds) {
+      const mins = Math.floor(seconds / 60).toString().padStart(2, "0");
+      const secs = Math.floor(seconds % 60).toString().padStart(2, "0");
+      return `${mins}:${secs}`;
+    }
+
+    function renderTimer() {
+      elements.timerDisplay.textContent = formatSeconds(Math.max(timerRemaining, 0));
+    }
+
+    function renderStopwatch() {
+      elements.stopwatchDisplay.textContent = formatSeconds(stopwatchSeconds);
+    }
+
+    function stopTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+
+    document.getElementById("settingsToggle").addEventListener("click", () => {
+      elements.settingsPanel.classList.toggle("open");
+    });
+
+    document.getElementById("saveSettings").addEventListener("click", () => {
+      state = {
+        ...state,
+        school: document.getElementById("schoolInput").value.trim() || defaultState.school,
+        room: document.getElementById("roomInput").value.trim() || defaultState.room,
+        lesson: document.getElementById("lessonInput").value.trim() || defaultState.lesson,
+        agenda: document.getElementById("agendaInput").value.split("\n").map(item => item.trim()).filter(Boolean),
+        instructions: document.getElementById("instructionsInput").value.trim(),
+        names: document.getElementById("namesInput").value.split(",").map(name => name.trim()).filter(Boolean),
+        link: document.getElementById("linkInput").value.trim() || defaultState.link
+      };
+      saveState();
+      render();
+      elements.settingsPanel.classList.remove("open");
+    });
+
+    document.querySelectorAll("[data-theme]").forEach(button => {
+      button.addEventListener("click", () => {
+        state.theme = button.dataset.theme;
+        saveState();
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-traffic]").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll("[data-traffic]").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+      });
+    });
+
+    document.querySelectorAll("[data-minutes]").forEach(button => {
+      button.addEventListener("click", () => {
+        timerSeconds = Number(button.dataset.minutes) * 60;
+        timerRemaining = timerSeconds;
+        stopTimer();
+        renderTimer();
+      });
+    });
+
+    document.getElementById("timerStart").addEventListener("click", () => {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        timerRemaining -= 1;
+        renderTimer();
+        if (timerRemaining <= 0) stopTimer();
+      }, 1000);
+    });
+
+    document.getElementById("timerPause").addEventListener("click", stopTimer);
+    document.getElementById("timerReset").addEventListener("click", () => {
+      timerRemaining = timerSeconds;
+      stopTimer();
+      renderTimer();
+    });
+
+    document.getElementById("stopwatchStart").addEventListener("click", () => {
+      if (stopwatchInterval) return;
+      stopwatchInterval = setInterval(() => {
+        stopwatchSeconds += 1;
+        renderStopwatch();
+      }, 1000);
+    });
+
+    document.getElementById("stopwatchPause").addEventListener("click", () => {
+      clearInterval(stopwatchInterval);
+      stopwatchInterval = null;
+    });
+
+    document.getElementById("stopwatchReset").addEventListener("click", () => {
+      clearInterval(stopwatchInterval);
+      stopwatchInterval = null;
+      stopwatchSeconds = 0;
+      renderStopwatch();
+    });
+
+    document.getElementById("pickButton").addEventListener("click", () => {
+      if (!state.names.length) {
+        elements.pickerName.textContent = "Lisa nimed";
+        return;
+      }
+      const name = state.names[Math.floor(Math.random() * state.names.length)];
+      elements.pickerName.textContent = name;
+    });
+
+    elements.noiseRange.addEventListener("input", () => {
+      elements.noiseFill.style.width = `${elements.noiseRange.value}%`;
+    });
+
+    document.getElementById("fullscreenButton").addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+      } else {
+        document.exitFullscreen();
+      }
+    });
+
+    document.getElementById("resetButton").addEventListener("click", () => {
+      localStorage.removeItem("klassiekraan-state");
+      state = { ...defaultState };
+      render();
+    });
+
+    updateClock();
+    setInterval(updateClock, 1000);
+    renderTimer();
+    renderStopwatch();
+    render();
+  </script>
 </body>
 </html>
